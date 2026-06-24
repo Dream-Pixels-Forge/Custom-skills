@@ -19,15 +19,20 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Source = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
+    [string]$Source = '',
     [string]$Target = (Join-Path $HOME '.agents\skills')
 )
+
+if ([string]::IsNullOrWhiteSpace($Source)) {
+    $scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+    $Source = (Resolve-Path (Join-Path $scriptDir '..')).Path
+}
 
 $ErrorActionPreference = 'Stop'
 $manifestPath = Join-Path $Source '.diverge\deployed.manifest.json'
 
 if (-not (Test-Path $manifestPath)) {
-    Write-Host "No manifest at $manifestPath — run deploy-skills.ps1 first." -ForegroundColor Red
+    Write-Host "No manifest at $manifestPath -- run deploy-skills.ps1 first." -ForegroundColor Red
     exit 2
 }
 
@@ -70,11 +75,11 @@ foreach ($prop in $manifest.deployed.PSObject.Properties) {
         Write-Host "[$name] in sync" -ForegroundColor DarkGray; $okCount++
     } else {
         if ($srcHash -ne $entry.sourceHash -and $dstHash -eq $entry.sourceHash) {
-            Write-Host "[$name] DRIFT: master changed, target stale — redeploy" -ForegroundColor Yellow
+            Write-Host "[$name] DRIFT: master changed, target stale -- redeploy" -ForegroundColor Yellow
         } elseif ($dstHash -ne $entry.sourceHash -and $srcHash -eq $entry.sourceHash) {
-            Write-Host "[$name] DRIFT: TARGET changed (edited deployed copy) — rescue to master or redeploy" -ForegroundColor Red
+            Write-Host "[$name] DRIFT: TARGET changed (edited deployed copy) -- rescue to master or redeploy" -ForegroundColor Red
         } else {
-            Write-Host "[$name] DRIFT: BOTH sides changed — manual merge needed" -ForegroundColor Red
+            Write-Host "[$name] DRIFT: BOTH sides changed -- manual merge needed" -ForegroundColor Red
         }
         $driftCount++
     }

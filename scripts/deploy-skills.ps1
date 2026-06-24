@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   Default mode: deploys each skill as a directory JUNCTION (one copy on disk,
-  drift structurally impossible — edit master, it's instantly live).
+  drift structurally impossible -- edit master, it's instantly live).
   Fallback mode: if a junction can't be created or would fail, COPIES the skill
   and records it in deployed.manifest.json with a source hash so drift can be
   detected later.
@@ -32,10 +32,16 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Source = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
+    [string]$Source = '',
     [string]$Target = (Join-Path $HOME '.agents\skills'),
     [switch]$Force
 )
+
+# Default Source = parent of this script's dir (the Custom-skills/ master).
+if ([string]::IsNullOrWhiteSpace($Source)) {
+    $scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+    $Source = (Resolve-Path (Join-Path $scriptDir '..')).Path
+}
 
 $ErrorActionPreference = 'Stop'
 
@@ -94,7 +100,7 @@ foreach ($skill in $skills) {
                     continue
                 }
             } else {
-                # Junction pointing somewhere else — remove and re-create for our source.
+                # Junction pointing somewhere else -- remove and re-create for our source.
                 [System.IO.Directory]::Delete($dstPath, $false)
                 $mode = 'create'
             }
@@ -121,7 +127,7 @@ foreach ($skill in $skills) {
             $usedJunction = $true
             Write-Host "[$name] junction -> $srcPath" -ForegroundColor Green
         } catch {
-            Write-Host "[$name] junction failed: $($_.Exception.Message) — falling back to copy" -ForegroundColor Yellow
+            Write-Host "[$name] junction failed: $($_.Exception.Message) -- falling back to copy" -ForegroundColor Yellow
             $mode = 'copy'
         }
     }
