@@ -1,0 +1,52 @@
+{
+  "skill_name": "kling-prompting",
+  "evals": [
+    {
+      "id": 1,
+      "name": "text-to-video-cinematic-car",
+      "prompt": "i need a kling prompt for a cinematic night car chase through rainy neon tokyo streets, matte black sports car, reflections everywhere, super moody. around 10 seconds",
+      "expected_output": "A copy-ready text-to-video Kling 3.0 prompt in a code fence, using the Subject/Action/Location/Camera structure, with named camera movement (tracking/dolly/whip pan), explicit neon+rain atmosphere, ~10s duration. No HTML/JSON/table artifacts.",
+      "assertions": [
+        { "text": "Output contains at least one fenced code block (``` delimiter) with the prompt inside" },
+        { "text": "Prompt explicitly names a camera movement technique using filmmaking vocabulary (e.g. tracking, dolly, whip pan, crane, push-in, orbital, follow)" },
+        { "text": "Prompt describes the rainy neon Tokyo night atmosphere explicitly (mentions rain AND neon AND Tokyo or night-city)" },
+        { "text": "Prompt mentions or implies ~10 seconds duration (literal '10' near a duration, or seconds marker)" },
+        { "text": "Output does NOT contain HTML tags, JSON objects, or markdown tables as the prompt format" },
+        { "text": "Prompt describes the matte-black sports car explicitly (matte/black car + sports/car)" }
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "image-to-video-product-shot",
+      "prompt": "Can you write a kling image-to-video prompt? I have a still photo of a luxury watch on black velvet and I want kling to animate it subtly - maybe a light sweep across the face and the second hand starting to move. Keep the watch identical to the photo. Under 8 seconds.",
+      "expected_output": "An I2V Kling 3.0 prompt in a code fence that (a) references the user's image as a start frame, (b) explicitly preserves the watch identity/label/position, (c) describes subtle motion (light sweep, second hand) emerging from the still, (d) stays <8s. Should NOT invent a new watch or heavy action.",
+      "assertions": [
+        { "text": "Prompt explicitly references or treats the user's still photo as a START FRAME / input image (uses start frame, input image, original photo, or similar anchoring language)" },
+        { "text": "Prompt explicitly states the watch must stay identical to the photo (preserves identity, position, label, or 'locked'/'unchanged'/'identical' language)" },
+        { "text": "Prompt describes the subtle light sweep across the watch face" },
+        { "text": "Prompt describes the second hand beginning to move" },
+        { "text": "Prompt duration is under 8 seconds (explicit number <=8, or 'under 8'/'5s'/'7s' etc.)" },
+        { "text": "Prompt is delivered inside a fenced code block (``` delimiter)" }
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "two-character-dialogue",
+      "prompt": "write a kling omni prompt: two detectives interrogating a suspect in a harsh fluorescent-lit room. the senior detective is cold and methodical, the suspect is nervous and sweating. they need to actually talk with synced voices. 3 back-and-forth lines, around 12 seconds.",
+      "expected_output": "A Kling 3.0 Omni dialogue prompt in a code fence using the bracketed speaker format ([Character A: role, tone]: \"line\") with temporal linking words (Immediately, Then, After a pause), 3 back-and-forth exchanges, distinct voice tone labels per speaker, ambient/SFX in prose between lines, ~12s, named camera/lighting. Native audio implied by the speaker format.",
+      "assertions": [
+        { "text": "Output is delivered inside a fenced code block (``` delimiter)" },
+        { "text": "Prompt uses the bracketed speaker format with role AND tone label, e.g. [Name/Role, tone descriptor]: \"line\"" },
+        { "text": "Prompt contains at least 3 back-and-forth exchanges (>=6 spoken lines total, alternating between two speakers)" },
+        { "text": "Prompt uses temporal linking words between speakers (e.g. Immediately, Then, After a beat/pause, Silence)" },
+        { "text": "Prompt describes the harsh fluorescent lighting of the room explicitly" },
+        { "text": "Each speaking character has a distinct, labeled voice tone (e.g. cold/measured for the detective, tight/trembling for the suspect)" },
+        { "text": "Prompt mentions or implies ~12 seconds duration" },
+        { "text": "Prompt contains ambient/SFX description in prose (not inside the speaker brackets)" }
+      ],
+      "files": []
+    }
+  ]
+}

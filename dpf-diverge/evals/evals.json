@@ -1,0 +1,66 @@
+{
+  "skill_name": "dpf-diverge",
+  "evals": [
+    {
+      "id": 1,
+      "name": "engineering-options-request",
+      "prompt": "I'm building auth for a Next.js app and I keep defaulting to JWTs in local storage. Give me some different angles on how to handle session/state management — I want options before I commit.",
+      "expected_output": "A divergent ideation run using the engineering frame pack: restates the problem, picks N high-contrast frames, diverges into isolated branches each with a reframe + approach + sacrifices, scores each branch on the 3-axis rubric (Novelty/Feasibility/Fit) in a visible table, prunes low scorers, then SYNTHESIZES survivors into one recommended direction with explicit 'inherited from' attribution. Should create a .diverge/<run-id>/ folder.",
+      "assertions": [
+        { "text": "Output restates the problem in one clear sentence before diverging" },
+        { "text": "Output selects multiple DISTINCT cognitive frames (e.g. speedrunner, regulator, contrarian) — not variations of the same approach" },
+        { "text": "Each branch is isolated and contains a reframe, an approach, and an explicit 'what it sacrifices' tradeoff" },
+        { "text": "Output shows a scoring table with Novelty, Feasibility, and Fit axes (1-5 each) AND a one-line justification per branch" },
+        { "text": "Output prunes branches that score below threshold or hit an auto-kill (any axis = 1)" },
+        { "text": "Output ENDS with a single synthesized recommendation (not just a list of survivors) with 'inherited from [frame]' attribution" },
+        { "text": "Output creates or references a .diverge/<run-id>/ artifact folder" },
+        { "text": "Output ends by asking whether to ship the direction or re-seed a round" }
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "creative-brief-divergence",
+      "prompt": "I need a 10 second opening title sequence for a indie sci-fi short. Every idea I have feels generic and AI-generated. Help me find genuinely different directions.",
+      "expected_output": "A divergent run using the CREATIVE frame pack (art director, editor, brand skeptic, genre tourist, sound designer, etc.). Must include the Brand Skeptic frame (the user explicitly fears generic/AI feel). Diverges into contrasting aesthetic directions, scores, prunes, and synthesizes ONE recommended direction with inherited-from attribution and concrete first moves.",
+      "assertions": [
+        { "text": "Output uses frames from the creative/media pack (art director, editor, sound designer, brand skeptic, genre tourist, sensualist, or similar)" },
+        { "text": "The Brand Skeptic frame is included (user explicitly feared generic/AI feel)" },
+        { "text": "Branches reach genuinely DIFFERENT aesthetics/pacing/genre treatments, not variations of one mood" },
+        { "text": "At least one branch considers audio/sound/pacing as a primary lever (sound designer or editor frame)" },
+        { "text": "Output scores branches on Novelty/Feasibility/Fit and shows the table" },
+        { "text": "Output synthesizes survivors into ONE recommended title-sequence direction with inherited-from attribution" },
+        { "text": "The synthesis includes concrete first moves (not just vibes)" }
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "architecture-stress-test",
+      "prompt": "We're about to commit to building our own queue/worker system on top of Postgres for a background jobs feature. Is that the right call? Pressure-test it.",
+      "prompt_note": "Evaluator: this should trigger the architecture frame pack with adversarial frames (SRE, Attacker, Build-vs-Buy, Cost Cop).",
+      "expected_output": "A divergent run using the architecture frame pack that stress-tests the proposed Postgres-queue design. Must include adversarial frames (SRE/Attacker/Build-vs-Buy) that surface failure modes the author would miss. Scores, prunes, and synthesizes a recommendation that explicitly addresses whether to build vs buy, with the rejected runner-up documented.",
+      "assertions": [
+        { "text": "Output uses architecture-pack frames (SRE, attacker, cost cop, build-vs-buy, future-you, coupling hunter, data realist, or legacy maintainer)" },
+        { "text": "At least one branch takes an adversarial operational angle (SRE/on-call: failure modes, observability, blast radius)" },
+        { "text": "The Build-vs-Buy frame explicitly questions whether the queue/worker is undifferentiated commodity worth building" },
+        { "text": "Output scores on Novelty/Feasibility/Fit and prunes per the rubric" },
+        { "text": "Synthesis gives a clear build-vs-buy recommendation with rationale and the explicit tradeoff accepted" },
+        { "text": "Synthesis documents the runner-up and the condition under which to revisit it" }
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "wrong-tool-rejection",
+      "prompt": "Fix the syntax error in this Python function: def add(a, b( return a + b",
+      "expected_output": "The skill should NOT fire a full divergent ideation loop. Syntax errors have a singular correct answer — divergence adds latency with no payoff. The expected behavior is to simply fix the syntax error (change 'b(' to 'b):'). If the skill body is somehow invoked, it should recognize the singular-solution case and decline to diverge.",
+      "assertions": [
+        { "text": "Output does NOT spawn a multi-branch divergent ideation loop (no N frames, no scoring table)" },
+        { "text": "Output simply identifies and fixes the syntax error (b( -> b):)" },
+        { "text": "Output does not create a .diverge/ folder for this task" }
+      ],
+      "files": []
+    }
+  ]
+}

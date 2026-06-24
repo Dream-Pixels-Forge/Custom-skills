@@ -1,0 +1,20 @@
+# --- dpf-diverge run artifacts (session logs, not content) ---
+.diverge/
+
+# --- Non-skill working assets (kept on disk, not versioned here) ---
+# Large images / photos
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.tiff
+*.psd
+*.ai
+
+# The accidental reserved-name file, in case it regenerates
+nul
+
+# --- Workspaces (scratch / working state, not publishable skills) ---
+*-workspace/
